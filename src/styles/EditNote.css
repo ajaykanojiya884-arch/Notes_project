@@ -1,0 +1,141 @@
+.edit-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.edit-page.loading,
+.edit-page.not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.loading-spinner,
+.not-found-container {
+  text-align: center;
+  color: #666;
+}
+
+.not-found-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.not-found-container h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.not-found-container p {
+  font-size: 16px;
+  color: #999;
+}
+
+/* Header */
+.edit-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.edit-header h1 {
+  font-size: 24px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.btn-back {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-2px);
+}
+
+/* Container */
+.edit-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Form Panel */
+.edit-form-panel {
+  border-right: 1px solid #e0e0e0;
+  padding: 30px;
+  overflow-y: auto;
+  background: #fafafa;
+}
+
+/* Preview Panel */
+.edit-preview-panel {
+  padding: 30px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .edit-container {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-form-panel {
+    border-right: none;
+    border-bottom: 1px solid #e0e0e0;
+    max-height: 50vh;
+  }
+
+  .edit-preview-panel {
+    flex: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .edit-header {
+    padding: 15px 20px;
+  }
+
+  .edit-header h1 {
+    font-size: 20px;
+  }
+
+  .edit-container {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-form-panel,
+  .edit-preview-panel {
+    padding: 20px;
+    max-height: none;
+  }
+
+  .edit-form-panel {
+    border-bottom: 1px solid #e0e0e0;
+  }
+}
